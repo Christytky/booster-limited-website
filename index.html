@@ -94,6 +94,9 @@
     .trust-list li:first-child { padding-left: 0; border-left: 0; }
     .trust-list li:last-child { padding-right: 0; }
     .trust-list strong { display: block; margin-bottom: 3px; color: var(--navy); font-weight: 740; }
+    .region-pair, .trust-list .highlight-title { display: flex; align-items: center; gap: .5rem; }
+    .region-pair .icon { width: 1.35em; height: 1.35em; }
+    .highlight-title .icon { color: var(--cobalt); }
     .trust-list p { color: var(--body); font-size: .92rem; }
 
     .path-tabs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 30px; }
@@ -233,6 +236,8 @@
 </head>
 <body>
   <svg class="icon-defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+    <symbol id="icon-bidirectional" viewBox="0 0 24 24"><path d="M2 12h20M7 7l-5 5 5 5m10-10 5 5-5 5"/></symbol>
+    <symbol id="icon-collaboration" viewBox="0 0 24 24"><circle cx="6" cy="7" r="3"/><circle cx="18" cy="7" r="3"/><path d="M1 19v-2a5 5 0 0 1 9-3m13 5v-2a5 5 0 0 0-9-3m-7 4 3 2 4-4"/></symbol>
     <symbol id="icon-plane" viewBox="0 0 24 24"><path d="M22 3 9.6 15.4M22 3l-7 19-5.4-6.6L3 10z"/></symbol>
     <symbol id="icon-pin" viewBox="0 0 24 24"><path d="M19 10c0 5-7 10.5-7 10.5S5 15 5 10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2.3"/></symbol>
     <symbol id="icon-check" viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 7"/></symbol>
@@ -278,7 +283,7 @@
     <section class="hero" id="top" tabindex="-1" aria-labelledby="page-title">
       <div class="shell hero-inner">
         <div class="hero-copy">
-          <p class="eyebrow" data-en="HONG KONG ↔ UNITED STATES">香港 ↔ 美國</p>
+          <p class="eyebrow region-pair"><span data-en="HONG KONG">香港</span> <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-bidirectional"></use></svg> <span data-en="UNITED STATES">美國</span></p>
           <h1 id="page-title"><span data-en="Education and immigration">連接香港與美國的</span> <span class="accent" data-en="across Hong Kong and the U.S.">升學及移民規劃</span></h1>
           <p class="lede" data-en="Based in Hong Kong, Booster helps families plan for school, immigration and settling in on either side of the Pacific. Find a path that fits your family, budget and timeline.">Booster Limited 紮根香港，為香港、美國及國際家庭提供雙向升學及移民顧問服務。從比較路徑到申請及抵埗安頓，為您的家庭找出合適的選擇。</p>
           <div class="hero-actions">
@@ -301,10 +306,10 @@
 
     <section class="trust" id="highlights" tabindex="-1" aria-label="Booster 顧問服務特色" data-label-en="What to expect from Booster">
       <ul class="shell trust-list" data-reveal>
-        <li><strong data-en="Two-way expertise">港美雙向專精</strong><p data-en="Plan your move to either Hong Kong or the United States.">同時支援赴美及來港家庭。</p></li>
-        <li><strong data-en="Assessment first">先評估、後規劃</strong><p data-en="Get a written comparison of routes and key risks.">比較選擇與風險，再決定下一步。</p></li>
-        <li><strong data-en="One family timeline">升學與身份同步</strong><p data-en="Plan school dates and residence options together.">同時考慮子女入學與家長居留。</p></li>
-        <li><strong data-en="Specialist referrals">專業協作</strong><p data-en="Connect with practising lawyers and tax professionals when needed.">按需要銜接執業律師及稅務專家。</p></li>
+        <li><strong class="highlight-title"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-bidirectional"></use></svg><span data-en="Two-way expertise">港美雙向專精</span></strong><p data-en="Plan your move to either Hong Kong or the United States.">同時支援赴美及來港家庭。</p></li>
+        <li><strong class="highlight-title"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-checklist"></use></svg><span data-en="Assessment first">先評估、後規劃</span></strong><p data-en="Get a written comparison of routes and key risks.">比較選擇與風險，再決定下一步。</p></li>
+        <li><strong class="highlight-title"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-calendar"></use></svg><span data-en="One family timeline">升學與身份同步</span></strong><p data-en="Plan school dates and residence options together.">同時考慮子女入學與家長居留。</p></li>
+        <li><strong class="highlight-title"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-collaboration"></use></svg><span data-en="Specialist referrals">專業協作</span></strong><p data-en="Connect with practising lawyers and tax professionals when needed.">按需要銜接執業律師及稅務專家。</p></li>
       </ul>
     </section>
 
@@ -589,8 +594,8 @@
           revealObserver.unobserve(target);
           if (reducedMotion.matches) return;
           target.animate(
-            [{ opacity: .8, transform: 'translateY(8px)' }, { opacity: 1, transform: 'translateY(0)' }],
-            { duration: 360, easing: 'ease-out' }
+            [{ opacity: .8, transform: 'translateY(5px)' }, { opacity: 1, transform: 'translateY(0)' }],
+            { duration: 300, easing: 'ease-out' }
           );
         });
       }, { rootMargin: '0px 0px -24px 0px' });
